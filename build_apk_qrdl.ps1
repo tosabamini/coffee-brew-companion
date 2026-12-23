@@ -11,7 +11,10 @@ Write-Host "Full log: $log"
 $w = New-Object IO.StreamWriter($log, $false, [Text.Encoding]::UTF8)
 $w.AutoFlush = $true
 $start = Get-Date
-& flutter build apk --release --split-per-abi --target-platform android-arm64 -v 2>&1 | ForEach-Object {
+# Google key for cafe search (lib\config\places_key.json, not in Git). Without it the app builds without place search.
+$extra = @()
+if (Test-Path -LiteralPath (Join-Path $app "lib\config\places_key.json")) { $extra = @("--dart-define-from-file=lib/config/places_key.json"); Write-Host "Google places key: found" }
+& flutter build apk --release --split-per-abi --target-platform android-arm64 @extra -v 2>&1 | ForEach-Object {
     $line = "$_"
     $w.WriteLine($line)
     if ($line -match "> Task :|Download |BUILD |FAILURE|What went wrong|Exception|error:|Waiting|lock|Built build") {

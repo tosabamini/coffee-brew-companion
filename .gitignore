@@ -9,6 +9,7 @@ coffee_brew_smartphoneapp/*.iml
 
 # API Keys - 絶対にコミットしない
 coffee_brew_smartphoneapp/lib/config/api_config.dart
+coffee_brew_smartphoneapp/lib/config/places_key.json
 
 # Android
 coffee_brew_smartphoneapp/android/.gradle/

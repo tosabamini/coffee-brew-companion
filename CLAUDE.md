@@ -93,12 +93,19 @@ MainScreen に「豆量計測」ボタンがあり、タレ後に豆をのせて
 
 ### App Navigation
 
-- `lib/app_shell.dart`（`AppShell`）: 下部 `NavigationBar`（高さ62）で「ホーム / 豆 / フレーバー / 設定」を切り替え。`IndexedStack` なのでタブ切替でBLE接続・計測は途切れない。Splash → AppShell
+- `lib/app_shell.dart`（`AppShell`）: 下部 `NavigationBar`（高さ62）で「ホーム / 豆 / カフェ / フレーバー / 設定」を切り替え。`IndexedStack` なのでタブ切替でBLE接続・計測は途切れない。Splash → AppShell
 - 豆タブ = `BeanInventoryScreen`（AppBarの「豆情報を登録」から `SaveSessionScreen(points: [])` へ）
 - 設定タブ = `lib/features/settings/screens/settings_screen.dart`（今はレシピ管理への入口のみ）
 - タブのルート画面では `Navigator.pop(context)` を呼ばないこと（AppShellごと閉じる）。保存後にpopする画面（SaveSessionScreen, RecipeSettingsScreen）はpushで開く
 - フレーバータブ = `FlavorWheelTab`（`flavor_wheel/screens/flavor_wheel_tab.dart`）。`FlavorWheelPrefs.useLegacy` で新デザイン `FlavorWheelV2Screen`（サンバースト、タップで拡大、`widgets/flavor_sunburst.dart`）と旧デザイン `FlavorWheelScreen`（変更せず保存）を切り替える。設定タブのスイッチから戻せる。表示設定は `flavor_wheel_prefs.json`、日本語名は `data/flavor_labels_ja.dart`
 - `SessionStorage.recipesRevision`（ValueNotifier）: レシピ保存・選択IDの保存で増え、MainScreenが購読して再読込する
+
+### Cafe Visits（カフェタブ）
+
+- カフェで飲んだコーヒーの記録（自分の抽出記録とは別）。`lib/features/cafe/`：`CafeVisit`（写真・店名・Google place id/住所/緯度経度・飲んだコーヒー/味/雰囲気・日時）、`CafeStorage`（`cafe_visits.json`、写真は `cafe_photos/` にコピー。**写真はバックアップの対象外**）
+- 画面：`CafeListScreen`（タブのルート、pop しない）→ `CafeEditScreen`（push、新規時は現在地から近くのカフェを自動で提案＋店名検索＋手入力）/ `CafeDetailScreen`（直す・消す）
+- お店検索：`PlacesService`（Google Places API (New) の searchNearby / searchText、`geolocator` で現在地）。FieldMask は id/displayName/formattedAddress/shortFormattedAddress/location だけ（Pro SKU、月5,000回無料）。**Enterprise の項目（rating, opening hours など）を足さないこと**。アプリ側で月 `monthlyLimit`（1,000）回で止める（`places_usage.json`）
+- キー：`lib/config/places_key.json`（.gitignore 対象）を `build_apk_qrdl.ps1` が `--dart-define-from-file` で渡し、`String.fromEnvironment('GOOGLE_PLACES_KEY')` で読む。ないときは検索だけ無効。設定は `set_google_key.bat`、Google Cloud 側の準備は `google_places_setup.html`
 
 ### MainScreen Layout Policy
 

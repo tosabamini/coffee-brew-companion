@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 
+import 'features/cafe/screens/cafe_list_screen.dart';
 import 'features/flavor_wheel/screens/flavor_wheel_tab.dart';
 import 'features/scale/screens/bean_inventory_screen.dart';
 import 'features/scale/screens/main_screen.dart';
 import 'features/settings/screens/settings_screen.dart';
 import 'theme/app_theme.dart';
 
-/// 下部ナビゲーション（ホーム / 豆 / フレーバー / 設定）を持つアプリの外枠。
+/// 下部ナビゲーション（ホーム / 豆 / カフェ / フレーバー / 設定）を持つアプリの外枠。
 ///
 /// IndexedStack で各タブの状態を保持するので、タブを切り替えても
 /// ホームのBLE接続・計測は途切れない。
@@ -24,6 +25,7 @@ class _AppShellState extends State<AppShell> {
   static const _tabs = <Widget>[
     MainScreen(),
     BeanInventoryScreen(),
+    CafeListScreen(),
     FlavorWheelTab(),
     SettingsScreen(),
   ];
@@ -54,6 +56,11 @@ class _AppShellState extends State<AppShell> {
               icon: Icon(Icons.coffee_outlined, color: BrewColors.mocha),
               selectedIcon: Icon(Icons.coffee, color: BrewColors.espresso),
               label: '豆',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.local_cafe_outlined, color: BrewColors.mocha),
+              selectedIcon: Icon(Icons.local_cafe, color: BrewColors.espresso),
+              label: 'カフェ',
             ),
             NavigationDestination(
               icon: Icon(Icons.donut_large, color: BrewColors.mocha),

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google キーの準備（カフェ記録）</title>
+<style>
+:root{--bg:#f6efe4;--card:#fffcf6;--line:#e5d9c5;--text:#221510;--sub:#6e5846;--accent:#a9683a;--done:#e7efe4;--warn:#fbeee0}
+@media (prefers-color-scheme:dark){:root{--bg:#1b130f;--card:#271c16;--line:#3d2e24;--text:#f3e9d8;--sub:#bca98f;--accent:#d99a4e;--done:#22301f;--warn:#3a2a1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;line-height:1.7}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:22px;margin:0 0 6px}
+p.lead{color:var(--sub);margin:0 0 18px}
+.progress{font-weight:700;margin:10px 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card.done{background:var(--done)}
+.head{display:flex;gap:10px;align-items:flex-start}
+.head input{width:20px;height:20px;margin-top:4px;flex:none}
+.head h2{font-size:16px;margin:0}
+ol,ul{margin:6px 0 0;padding-left:22px}
+a.btn,button{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:8px;border:1px solid var(--accent);color:var(--accent);background:transparent;text-decoration:none;font:inherit;font-size:14px;cursor:pointer}
+.note{background:var(--warn);border-left:4px solid var(--accent);padding:8px 12px;border-radius:6px;margin-top:10px;font-size:14px}
+code{background:var(--line);padding:1px 5px;border-radius:4px;font-size:13px;word-break:break-all}
+.small{color:var(--sub);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Google キーの準備（カフェ記録のお店検索）</h1>
+<p class="lead">アプリが「このお店ですか？」と近くのカフェを出すための Google のキーを作ります。勝手に課金されないよう、上限の設定までを順に行います。キーはチャットに貼らないでください。</p>
+<div class="progress" id="progress">終わった：0 / 6</div>
+
+<div class="card" data-id="s1"><div class="head"><input type="checkbox"><div>
+<h2>1. プロジェクトを作る</h2>
+<ol><li>「開く」から Google Cloud のプロジェクト作成画面を開きます（Google アカウントでログイン）。</li>
+<li><b>プロジェクト名</b> に好きな名前（例：<code>coffee-brew-companion</code>）を入れて <b>作成</b> を押します。</li>
+<li>画面上部のプロジェクト選択が、いま作ったプロジェクトになっていることを確かめます（以降の手順はすべてこのプロジェクトで行います）。</li></ol>
+<a class="btn" href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">開く</a>
+</div></div></div>
+
+<div class="card" data-id="s2"><div class="head"><input type="checkbox"><div>
+<h2>2. 請求先アカウントをつなぐ（カード登録）</h2>
+<ol><li>「開く」から <b>お支払い</b> の画面を開きます。</li>
+<li>請求先アカウントがなければ作成し、カードを登録します。</li>
+<li>手順1のプロジェクトにその請求先アカウントをつなぎます（<b>リンクされたプロジェクト</b> / <b>請求先アカウントを変更</b>）。</li></ol>
+<div class="note">Google はカード登録がないと Places API を使わせてくれません。月 5,000 回までは無料で、手順5の上限とアプリ側の上限（月1,000回）で無料の範囲に収めます。</div>
+<a class="btn" href="https://console.cloud.google.com/billing" target="_blank" rel="noopener">開く</a>
+</div></div></div>
+
+<div class="card" data-id="s3"><div class="head"><input type="checkbox"><div>
+<h2>3. Places API (New) を有効にする</h2>
+<ol><li>「開く」から API ライブラリの <b>Places API (New)</b> のページを開きます。</li>
+<li><b>有効にする</b> を押します。</li></ol>
+<div class="note">名前が似た「Places API」（New が付かない古い版）ではなく、<b>Places API (New)</b> を有効にしてください。</div>
+<a class="btn" href="https://console.cloud.google.com/apis/library/places.googleapis.com" target="_blank" rel="noopener">開く</a>
+</div></div></div>
+
+<div class="card" data-id="s4"><div class="head"><input type="checkbox"><div>
+<h2>4. キーを作り、Places API (New) だけに使えるよう制限する</h2>
+<ol><li>「開く」から <b>認証情報</b> の画面を開き、<b>認証情報を作成</b> → <b>API キー</b> を押します。</li>
+<li>できたキーの名前を押して編集画面を開きます。</li>
+<li><b>API の制限</b> で <b>キーを制限</b> を選び、<b>Places API (New)</b> だけにチェックを入れて <b>保存</b> します。</li>
+<li><b>アプリケーションの制限</b> は「なし」のままにしてください（アプリからの呼び出し方の都合です）。</li>
+<li>キーはまだどこにも貼らず、手順6で使います。</li></ol>
+<a class="btn" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">開く</a>
+</div></div></div>
+
+<div class="card" data-id="s5"><div class="head"><input type="checkbox"><div>
+<h2>5. 1日の上限を決める（勝手に課金されないための設定）</h2>
+<ol><li>「開く」から Google Maps Platform の <b>割り当て</b>（Quotas）の画面を開き、API で <b>Places API (New)</b> を選びます。</li>
+<li>一覧の中から、<b>SearchNearby</b>（近くを探す）と <b>SearchText</b>（店名で探す）の項目を探します。</li>
+<li>それぞれ <b>1日あたり（per day）</b> の項目があれば、チェックを入れて編集し、上限を <code>100</code> にします。1か月で最大およそ 3,100 回なので、無料の 5,000 回を超えません。</li></ol>
+<div class="note">「1日あたり」の項目がなく「1分あたり」だけの場合は、数字を変えずにそのままにして、チャットで「1分あたりしかなかった」と教えてください。別の止め方を考えます（それまでもアプリ側で月1,000回に止めています）。</div>
+<a class="btn" href="https://console.cloud.google.com/google/maps-apis/quotas" target="_blank" rel="noopener">開く</a>
+</div></div></div>
+
+<div class="card" data-id="s6"><div class="head"><input type="checkbox"><div>
+<h2>6. キーをアプリに入れる</h2>
+<ol><li>手順4のキーの画面で <b>キーを表示</b> → コピーします。</li>
+<li>PC の次のファイルをダブルクリックし、黒い画面にキーを貼り付けて Enter を押します（文字は表示されません）。</li></ol>
+<p><code id="bat">C:\Users\issas\Desktop\coffee-brew-companion\set_google_key.bat</code><br><button data-copy="bat">場所をコピー</button></p>
+<ol start="3"><li>キーが使えるか1回だけ確かめてから書き込みます。最後に「APK をビルドして QRDL で配りますか？」と聞かれたら <b>Y</b> で、スマホに入れ直せます。</li></ol>
+</div></div></div>
+
+<div class="card"><h2 style="font-size:16px;margin:0">全部終わったら</h2>
+<p style="margin:6px 0 0">チャットで「Googleのキーを入れた」と送ってください（手順5で「1日あたり」があったかどうかも一緒に）。キーそのものは送らないでください。</p></div>
+<p class="small">このページのチェックはこのブラウザにだけ保存されます。</p>
+</main>
+<script>
+(function(){
+  var KEY='google_places_setup_v1', state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
+  var cards=[].slice.call(document.querySelectorAll('.card[data-id]'));
+  function update(){
+    var n=0;
+    cards.forEach(function(c){var on=!!state[c.dataset.id];c.classList.toggle('done',on);c.querySelector('input').checked=on;if(on)n++;});
+    document.getElementById('progress').textContent='終わった：'+n+' / '+cards.length;
+  }
+  cards.forEach(function(c){c.querySelector('input').addEventListener('change',function(e){state[c.dataset.id]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(state));}catch(_){}update();});});
+  update();
+  function copy(text,btn){
+    function ok(){var t=btn.textContent;btn.textContent='コピーしました';setTimeout(function(){btn.textContent=t;},1500);}
+    function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(_){}document.body.removeChild(ta);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback);}else{fallback();}
+  }
+  [].forEach.call(document.querySelectorAll('button[data-copy]'),function(b){b.addEventListener('click',function(){copy(document.getElementById(b.dataset.copy).textContent,b);});});
+})();
+</script>
+</body>
+</html>
